@@ -478,11 +478,12 @@ def build_nl():
                  f'<section class="sec sec-wine sec-c"><div class="wrap"><h2>Onze masseuses</h2><ul class="cards">{"".join(card(m) for m in city_girls(name, 10))}</ul><p class="center"><a class="link" href="/nl/masseuses/">Bekijk alle masseuses</a></p></div></section>'
                  f'{cta(f"Boek uw erotische massage in {name} via de chat.")}{fh}'
                  f'<section class="sec"><div class="wrap"><h2>Meer locaties</h2><ul class="chips"><li><a href="/nl/">Erotische massage Amsterdam</a></li>{"".join(f"<li><a href=" + chr(34) + NLMAP["/" + CITY_SLUG[x] + "/"] + chr(34) + f">Erotische massage {E(x)}</a></li>" for x in near)}<li><a href="/nl/locaties/">Alle locaties</a></li><li><a href="/nl/prijzen/">Prijzen per locatie</a></li></ul></div></section>')
+        inner, fs, c_lead = city_inner(slug, name, True)
         d = f"Erotische massage in {name} bij u in het hotel of thuis. Sensuele, tantra en body to body massage door masseuses uit Amsterdam. Discreet, boeken via de chat."
         svc = {"@context": "https://schema.org", "@type": "Service", "name": f"Erotische massage {name}", "serviceType": "Erotische massage", "provider": {"@id": SITE + "/#org"},
                "areaServed": {"@type": "City", "name": name}, "url": SITE + path}
         urls.append(sub(path, f"Erotische Massage {name} | Aan Huis & in uw Hotel", d, f"Erotische massage {name}",
-                        f"Erotische massage in {name}: uw masseuse komt naar uw hotel of naar u thuis.", inner, [("Locaties", "/nl/locaties/")], [svc, fs]))
+                        c_lead, inner, [("Locaties", "/nl/locaties/")], [svc, fs]))
     rest = ", ".join(n for _, n in CITIES if n not in PRICE_OF)
     inner = (f'<section class="sec"><div class="wrap narrow prose"><h2>Waar wij komen</h2><p>Amsterdam is onze thuisbasis, maar onze masseuses reizen. Hieronder vindt u de locaties met hun tarief. Voor steden met een eigen pagina leest u meer via de link.</p>{price_table_nl(PRICES)}'
              f'<p>{("Wij komen ook in " + E(rest) + ". Vraag het tarief in de chat.") if rest else ""}</p><p>Staat uw plaats er niet bij? Vraag het ons in de chat. Voor langere afstanden werken wij met een minimum aantal uren.</p></div></section>'

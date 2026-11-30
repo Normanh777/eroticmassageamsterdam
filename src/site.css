@@ -329,3 +329,14 @@ picture{display:contents}
 .ck div{display:flex;gap:.6rem;flex:none}
 .ck .btn{min-width:6.5rem;justify-content:center}
 @media(max-width:34rem){.ck{bottom:.5rem;left:.5rem;right:.5rem}.ck div{width:100%}.ck .btn{flex:1}}
+
+/* city page layouts */
+.split-r{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:56rem){.split,.split-r{grid-template-columns:1fr;gap:1.75rem}.split-r .split-img{order:-1}}
+.tip{margin:1.5rem 0;padding:1.25rem 1.5rem;border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(140,34,72,.28),rgba(140,34,72,0));border-radius:0 .9rem .9rem 0}
+.tip p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.55;color:#f3e7ee}
+.tiles-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:56rem){.tiles-3{grid-template-columns:1fr}}
+.tiles-3 .tile h3{font-size:1.35rem;color:#fff;margin:0 0 .5rem}
+.tiles-3 .tile p{color:var(--mut);margin:0;font-size:.95rem}
+.steps h3{font-size:1.25rem;margin:0 0 .5rem;color:#fff}

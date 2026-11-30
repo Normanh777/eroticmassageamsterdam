@@ -731,11 +731,12 @@ def city_pages():
                  f'{cta(f"Book your erotic massage in {name} in the chat.")}'
                  f'{cf_html}'
                  f'<section class="sec"><div class="wrap"><h2>More locations</h2><ul class="chips"><li><a href="/">Erotic massage Amsterdam</a></li>{"".join(f"<li><a href=" + chr(34) + "/" + CITY_SLUG[x] + "/" + chr(34) + f">Erotic massage {E(x)}</a></li>" for x in near)}<li><a href="/other-cities/">All locations</a></li><li><a href="/prices/">Prices per location</a></li></ul></div></section>')
+        inner, cf_schema, c_lead = city_inner(slug, name, False)
         desc = f"Erotic massage in {name} at your hotel or home. Sensual, tantra and body 2 body massage by selected masseuses from Amsterdam. Discreet, booked by chat."
         svc = {"@context": "https://schema.org", "@type": "Service", "name": f"Erotic massage {name}", "serviceType": "Erotic massage",
                "provider": {"@id": SITE + "/#org"}, "areaServed": {"@type": "City", "name": name}, "url": f"{SITE}/{slug}/"}
         urls.append(sub(f"/{slug}/", f"Erotic Massage {name} | Hotel & Home Visits", desc, f"Erotic Massage {name}",
-                        f"Outcall erotic massage in {name}: your masseuse comes to your hotel or home.", inner, [("Locations", "/other-cities/")], [svc, cf_schema]))
+                        c_lead, inner, [("Locations", "/other-cities/")], [svc, cf_schema]))
     chips = "".join(f'<li><a href="/{s}/">Erotic massage {E(n)}</a></li>' for s, n in CITIES)
     inner = (f'<section class="sec"><div class="wrap narrow prose"><h2>Where we come</h2><p>Amsterdam is our home base, but our masseuses travel. Below you find every location we visit, with the rate for each one. For the cities with their own page you can read more by following the link.</p>{price_table(PRICES)}'
              '<p>' + (('We also visit ' + ', '.join(n for _, n in CITIES if n not in PRICE_OF) + '. Ask us for the rate in the chat.') if any(n not in PRICE_OF for _, n in CITIES) else '') + '</p><p>Is your city not listed? Ask us in the chat. For longer distances we work with a minimum number of hours.</p></div></section>'
@@ -1197,6 +1198,7 @@ exec(open(os.path.join(ROOT, "nl3.py"), encoding="utf-8").read())
 exec(open(os.path.join(ROOT, "nl4.py"), encoding="utf-8").read())
 exec(open(os.path.join(ROOT, "nl5.py"), encoding="utf-8").read())
 exec(open(os.path.join(ROOT, "nl6.py"), encoding="utf-8").read())
+exec(open(os.path.join(ROOT, "nl7.py"), encoding="utf-8").read())
 
 
 LLMS = """# Erotic Massage Amsterdam
