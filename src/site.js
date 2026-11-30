@@ -10,3 +10,18 @@ function cur(m){return Math.round(m.scrollLeft/m.clientWidth)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pv],[data-pv-step]");if(!b)return;var r=root(b);if(!r)return;var m=r.querySelector(".pv-main");if(b.hasAttribute("data-pv"))go(r,+b.getAttribute("data-pv"));else go(r,cur(m)+(+b.getAttribute("data-pv-step")))});
 [].forEach.call(document.querySelectorAll("[data-pv-root]"),function(r){var m=r.querySelector(".pv-main"),t=r.querySelectorAll("[data-pv]"),k;m.addEventListener("scroll",function(){clearTimeout(k);k=setTimeout(function(){var c=cur(m);[].forEach.call(t,function(b,i){b.classList.toggle("on",i===c)});if(t[c])t[c].scrollIntoView({block:"nearest",inline:"nearest"})},80)},{passive:true});
 m.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(r,cur(m)+1);if(e.key==="ArrowLeft")go(r,cur(m)-1)})})})();
+
+(function(){var K="ema-consent",ID="GTM-KQKSRH7Q",nl=(document.documentElement.lang||"").indexOf("nl")===0,done=0;
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function gtm(){if(done)return;done=1;var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}
+g("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+w.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+ID;document.head.appendChild(s)}
+function bar(){if(document.getElementById("ck"))return;var d=document.createElement("div");d.id="ck";d.className="ck";d.setAttribute("role","dialog");d.setAttribute("aria-label",nl?"Cookies":"Cookies");
+d.innerHTML='<p>'+(nl?'Wij gebruiken analytische cookies om te zien hoe de website wordt gebruikt. Mogen wij deze plaatsen? ':'We use analytics cookies to see how the website is used. May we place them? ')+'<a href="'+(nl?"/nl/privacy/":"/privacy/")+'">'+(nl?"Meer informatie":"More information")+'</a></p><div><button type="button" class="btn btn-sm btn-ghost" data-ck="no">'+(nl?"Weigeren":"Decline")+'</button><button type="button" class="btn btn-sm" data-ck="yes">'+(nl?"Accepteren":"Accept")+'</button></div>';
+document.body.appendChild(d)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ck],[data-cookies]");if(!t)return;
+if(t.hasAttribute("data-cookies")){e.preventDefault();bar();return}
+var v=t.getAttribute("data-ck"),was=get();set(v);var k=document.getElementById("ck");if(k)k.remove();if(v==="yes")gtm();else if(was==="yes")location.reload()});
+var c=get();if(c==="yes")gtm();else if(c!=="no"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bar);else bar()}
+})();

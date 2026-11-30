@@ -81,7 +81,7 @@ def footer():
 {col("Locaties", [("/nl/", "Amsterdam")] + [(P(f"/{s}/"), n) for s, n in FOOT_CITIES] + [("/nl/locaties/", "Alle locaties")])}
 {col("Informatie", [("/nl/over-ons/", "Over ons"), ("/nl/masseuses/", "Onze masseuses"), ("/nl/prijzen/", "Prijzen"), ("/nl/pakketten/", "Pakketten"), ("/nl/pakketten/couples-massage/", "Massage voor koppels"), ("/nl/erotische-massage-voor-vrouwen/", "Massage voor vrouwen"), ("/nl/boeken/", "Boeken"), ("/nl/contact/", "Contact"), ("/", "English")])}
 </div>
-<div class="wrap ftr-base"><p>© {date.today().year} {BRAND} · Licentienr. D18.000305</p><p><a href="/nl/privacy/">Privacy</a> · <a href="/nl/voorwaarden/">Voorwaarden</a> · 18+ · Alleen voor volwassenen</p></div>
+<div class="wrap ftr-base"><p>© {date.today().year} {BRAND} · Licentienr. D18.000305</p><p><a href="/nl/privacy/">Privacy</a> · <a href="/nl/voorwaarden/">Voorwaarden</a> · <a href="/nl/privacy/" data-cookies>Cookie-instellingen</a> · 18+ · Alleen voor volwassenen</p></div>
 </footer>"""
 
 

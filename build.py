@@ -231,7 +231,7 @@ def footer():
 {col("Packages", [("/packages/dinner-date/", "Dinner Date & Massage"), ("/packages/amsterdam-tour/", "Amsterdam Tour & Massage"), ("/packages/duo-deluxe/", "Duo Deluxe"), ("/packages/schiphol-stopover/", "Schiphol Stopover"), ("/packages/couples-massage/", "Couples Massage"), ("/erotic-massage-for-women/", "Massage for Women"), ("/packages/", "All packages")])}
 {col("Information", [("/about/", "About us"), ("/our-masseuses/", "Our masseuses"), ("/prices/", "Prices"), ("/bookings/", "Bookings"), ("/our-partners/", "Our partners"), ("/contact/", "Contact")])}
 </div>
-<div class="wrap ftr-base"><p>© {date.today().year} {BRAND} · Licence no. D18.000305</p><p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · 18+ · Adults only</p></div>
+<div class="wrap ftr-base"><p>© {date.today().year} {BRAND} · Licence no. D18.000305</p><p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/privacy/" data-cookies>Cookie settings</a> · 18+ · Adults only</p></div>
 </footer>"""
 
 
@@ -1222,10 +1222,10 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 RewriteEngine On
-# GO-LIVE: uncomment the next 3 lines once DNS points to Hostinger (forces https + www)
-# RewriteCond %{{HTTPS}} !=on [OR]
-# RewriteCond %{{HTTP_HOST}} !^www\\. [NC]
-# RewriteRule ^ https://www.eroticmassageamsterdam.com%{{REQUEST_URI}} [R=301,L]
+# Force https + www
+RewriteCond %{{HTTPS}} !=on [OR]
+RewriteCond %{{HTTP_HOST}} !^www\\. [NC]
+RewriteRule ^ https://www.eroticmassageamsterdam.com%{{REQUEST_URI}} [R=301,L]
 RewriteRule ^index\\.html$ / [R=301,L]
 RedirectMatch 404 /\\.git
 RedirectMatch 404 ^/_tools
