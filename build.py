@@ -27,8 +27,8 @@ def join_links(items, last):
 
 
 FOOT_CITIES = [("erotic-massage-schiphol", "Schiphol"), ("erotic-massage-amstelveen", "Amstelveen"), ("erotic-massage-haarlem", "Haarlem"), ("erotic-massage-hoofddorp", "Hoofddorp")]
-PAY_EN = "You can pay in cash, by credit card or with iDEAL. We accept almost all payment methods."
-PAY_NL = "U kunt contant betalen, met creditcard of met iDEAL. Wij accepteren bijna alle betaalmiddelen."
+PAY_EN = "You pay at the start of the visit, when your masseuse arrives. You can pay in cash, by credit card or with iDEAL, and we accept almost all payment methods."
+PAY_NL = "U betaalt vooraf, op het moment dat uw masseuse aankomt. Dat kan contant, met creditcard of met iDEAL; wij accepteren bijna alle betaalmiddelen."
 NUM_EN = {"2": "two", "3": "three", "6": "six"}
 NUM_NL = {"2": "twee", "3": "drie", "6": "zes"}
 GLEAP_KEY = "UiBVsUqQcbHiHGp6Di9dlgUtnbhhW54f"  # same Gleap project as passionescorts.nl
@@ -1215,7 +1215,7 @@ LLMS = """# Erotic Massage Amsterdam
 - Rate in Amsterdam: EUR 160 per hour, every extra hour EUR 160
 - Arrival: within 45 minutes in Amsterdam, within an hour elsewhere; Eindhoven and Maastricht by arrangement
 - Languages of the website: English and Dutch
-- Payment: cash, credit card or iDEAL; almost all payment methods are accepted
+- Payment: at the start of the visit, when the masseuse arrives; cash, credit card or iDEAL, almost all payment methods are accepted
 - Contact: chat on the website only
 
 ## Main pages (English)
