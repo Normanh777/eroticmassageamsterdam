@@ -586,7 +586,7 @@ def img(m, cls="", eager=False, sizes="(max-width:40rem) 45vw, 400px"):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<picture><source type="image/webp" srcset="{W(small)} 400w, {W(big)} 800w" sizes="{sizes}">'
             f'<img src="{big}" srcset="{small} 400w, {big} 800w" sizes="{sizes}" '
-            f'alt="{E(name)}, erotic masseuse in Amsterdam" {load}></picture>')
+            f'alt="{E(name)}, erotic masseuse in Amsterdam" width="800" height="1000" {load}></picture>')
 
 
 def card(m, eager=False):  # overrides the first version: local photos
@@ -1199,6 +1199,40 @@ exec(open(os.path.join(ROOT, "nl5.py"), encoding="utf-8").read())
 exec(open(os.path.join(ROOT, "nl6.py"), encoding="utf-8").read())
 
 
+LLMS = """# Erotic Massage Amsterdam
+
+> Licensed outcall erotic massage service in Amsterdam and surrounding cities. Masseuses visit clients at their hotel or home. Bookings are made by chat on the website. Licence number D18.000305. Adults only (18+).
+
+## Key facts
+- Service type: outcall only, no salon
+- Area: Amsterdam and 26 other locations in the Netherlands
+- Opening hours: daily 16:00 to 05:00, Friday and Saturday until 06:00
+- Rate in Amsterdam: EUR 160 per hour, every extra hour EUR 160
+- Arrival: within 45 minutes in Amsterdam, within an hour elsewhere; Eindhoven and Maastricht by arrangement
+- Languages of the website: English and Dutch
+- Contact: chat on the website only
+
+## Main pages (English)
+- [Home](https://www.eroticmassageamsterdam.com/): overview of the service
+- [Masseuses](https://www.eroticmassageamsterdam.com/our-masseuses/): all masseuses with photos
+- [Massages](https://www.eroticmassageamsterdam.com/services/): sensual, tantra, body 2 body, 4 hands, Thai, full body, nuru, lingam and happy ending massage
+- [Prices](https://www.eroticmassageamsterdam.com/prices/): rates per location
+- [Packages](https://www.eroticmassageamsterdam.com/packages/): thirteen combinations of a massage with dinner, a city tour and more
+- [Locations](https://www.eroticmassageamsterdam.com/other-cities/): all cities served
+- [Outcall massage](https://www.eroticmassageamsterdam.com/outcall-massage-amsterdam/): how a visit at your hotel or home works
+- [Bookings](https://www.eroticmassageamsterdam.com/bookings/): how to book
+- [About](https://www.eroticmassageamsterdam.com/about/): about the company and its licence
+
+## Nederlands
+- [Home](https://www.eroticmassageamsterdam.com/nl/)
+- [Masseuses](https://www.eroticmassageamsterdam.com/nl/masseuses/)
+- [Massages](https://www.eroticmassageamsterdam.com/nl/massages/)
+- [Prijzen](https://www.eroticmassageamsterdam.com/nl/prijzen/)
+- [Pakketten](https://www.eroticmassageamsterdam.com/nl/pakketten/)
+- [Locaties](https://www.eroticmassageamsterdam.com/nl/locaties/)
+"""
+
+
 def build():
     shutil.rmtree(DIST, ignore_errors=True)
     os.makedirs(DIST)
@@ -1216,6 +1250,7 @@ def build():
         f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(LLMS)
     redirects = "".join(f"RewriteRule ^dames/{s}/?$ /our-masseuses/ [R=301,L]\n" for s in RETIRED)
     ht = f"""# eroticmassageamsterdam.com
 Options -Indexes
