@@ -152,6 +152,7 @@ def sub_nl(path, title, desc, h1, lead, inner, trail, schema=None, og_image=None
 NL_FAQ_HOME = [
     ("Wat is een erotische massage?", "Een erotische massage is een massage van het hele lichaam met warme olie, waarbij ontspanning en sensuele aanraking samengaan. Het begint als een klassieke massage van rug, schouders en benen en wordt gaandeweg trager en intiemer, met een happy ending als afsluiting."),
     ("Wat zijn jullie openingstijden?", HOURS_NL),
+    ("Hoe kan ik betalen?", PAY_NL),
     ("Hoe snel kan een masseuse bij mijn hotel zijn?", "In Amsterdam kan uw masseuse binnen 45 minuten bij u zijn. Buiten Amsterdam binnen een uur. Voor Eindhoven en Maastricht spreken wij de tijd in overleg met u af in de chat."),
     ("Hoe boek ik een erotische massage in Amsterdam?", "Open de chat op deze website en kies live chat, WhatsApp of Telegram. Vertel ons waar u verblijft, welk tijdstip u prettig vindt en welke massage of masseuse u in gedachten heeft. Wij bevestigen alles voordat het definitief is."),
     ("Komt de masseuse naar mijn hotel?", "Ja. Onze masseuses bezoeken hotels en privéadressen in Amsterdam en omgeving, waaronder Schiphol, Hoofddorp en Haarlem. Andere steden vindt u op de prijzenpagina."),
@@ -497,7 +498,7 @@ def build_nl():
                         ("Is een happy ending bij de prijs inbegrepen?", "Ja. Een happy ending hoort bij onze erotische massages en is bij het tarief inbegrepen."),
                         ("Zijn er extra kosten?", "Nee. Het tarief in de tabel is het tarief voor het bezoek van uw masseuse op die locatie. Bij pakketten betaalt u zelf zaken als diner, drankjes en tickets."),
                         ("Waarom is de prijs buiten Amsterdam hoger?", "Uw masseuse reist vanuit Amsterdam naar u toe. Voor steden die verder weg liggen is het tarief hoger of geldt een minimum aantal uren.")], "Vragen over onze prijzen")
-    inner = (f'<section class="sec"><div class="wrap narrow prose"><p>Onze tarieven hangen af van de locatie van uw bezoek. De prijs is voor één uur, tenzij er een minimum aantal uren bij staat. Elk extra uur is € 160. Uw tarief wordt altijd in de chat bevestigd voordat u boekt.</p>{price_table_nl(PRICES)}'
+    inner = (f'<section class="sec"><div class="wrap narrow prose"><p>Onze tarieven hangen af van de locatie van uw bezoek. {PAY_NL} De prijs is voor één uur, tenzij er een minimum aantal uren bij staat. Elk extra uur is € 160. Uw tarief wordt altijd in de chat bevestigd voordat u boekt.</p>{price_table_nl(PRICES)}'
              '<h2>Goed om te weten</h2><ul class="ticks"><li>Het tarief is per masseuse. Vraag voor een 4 hands massage met twee masseuses het tarief in de chat.</li>'
              '<li>Voor steden die verder weg liggen werken wij met een minimum aantal uren; dat staat in de tabel.</li>'
              '<li>Staat uw plaats er niet bij? Vraag het ons in de chat.</li></ul></div></section>' + pf + cta("Vraag uw tarief in de chat. Wij bevestigen het voordat u boekt."))

@@ -27,6 +27,8 @@ def join_links(items, last):
 
 
 FOOT_CITIES = [("erotic-massage-schiphol", "Schiphol"), ("erotic-massage-amstelveen", "Amstelveen"), ("erotic-massage-haarlem", "Haarlem"), ("erotic-massage-hoofddorp", "Hoofddorp")]
+PAY_EN = "You can pay in cash, by credit card or with iDEAL. We accept almost all payment methods."
+PAY_NL = "U kunt contant betalen, met creditcard of met iDEAL. Wij accepteren bijna alle betaalmiddelen."
 NUM_EN = {"2": "two", "3": "three", "6": "six"}
 NUM_NL = {"2": "twee", "3": "drie", "6": "zes"}
 GLEAP_KEY = "UiBVsUqQcbHiHGp6Di9dlgUtnbhhW54f"  # same Gleap project as passionescorts.nl
@@ -145,6 +147,7 @@ FAQ = [
     ("What is an erotic massage?",
      "An erotic massage is a full body massage with warm oil in which relaxation and sensual touch go together. It starts like a classic massage for back, shoulders and legs and becomes slower and more intimate, ending with a happy ending."),
     ("What are your opening hours?", HOURS_EN),
+    ("How can I pay?", PAY_EN),
     ("How quickly can a masseuse be at my hotel?", "In Amsterdam your masseuse can be with you within 45 minutes. Outside Amsterdam within an hour. For Eindhoven and Maastricht we agree the time with you in the chat."),
     ("How do I book an erotic massage in Amsterdam?",
      "Open the chat on this website and choose live chat, WhatsApp or Telegram. Tell us where you are staying, the time you prefer and which massage or masseuse you have in mind. We confirm the details with you before anything is final."),
@@ -1090,7 +1093,7 @@ PKG_MORE = {
 
 def info_pages():
     urls = []
-    inner = (f'<section class="sec"><div class="wrap narrow prose"><p>Our rates depend on the location of your visit. The price is for one hour unless a minimum number of hours is shown. Every extra hour is € 160. Your rate is always confirmed in the chat before you book.</p>{price_table(PRICES)}'
+    inner = (f'<section class="sec"><div class="wrap narrow prose"><p>Our rates depend on the location of your visit. {PAY_EN} The price is for one hour unless a minimum number of hours is shown. Every extra hour is € 160. Your rate is always confirmed in the chat before you book.</p>{price_table(PRICES)}'
              '<h2>Good to know</h2><ul class="ticks"><li>The rate is per masseuse. For a 4 hands massage with two masseuses, ask for the rate in the chat.</li>'
              '<li>For cities further away we work with a minimum number of hours, shown in the table.</li>'
              '<li>Is your city not listed? Ask us in the chat.</li></ul></div></section>' + cta("Ask for your rate in the chat. We confirm it before you book."))
@@ -1212,6 +1215,7 @@ LLMS = """# Erotic Massage Amsterdam
 - Rate in Amsterdam: EUR 160 per hour, every extra hour EUR 160
 - Arrival: within 45 minutes in Amsterdam, within an hour elsewhere; Eindhoven and Maastricht by arrangement
 - Languages of the website: English and Dutch
+- Payment: cash, credit card or iDEAL; almost all payment methods are accepted
 - Contact: chat on the website only
 
 ## Main pages (English)

@@ -153,7 +153,8 @@ def city_inner(slug, name, nl=False):
                 (f"Komen jullie ook naar een hotel in {name}?", f"Ja. Uw masseuse komt naar uw hotelkamer, appartement of huis in {name}."),
                 (f"Kan ik zelf een masseuse kiezen voor {name}?", "Ja. Noem haar naam in de chat. Is zij niet beschikbaar, dan stellen wij een andere masseuse voor en beslist u."),
                 (f"Moet ik lang van tevoren boeken voor {name}?", "Boeken op dezelfde dag is vaak mogelijk. Heeft u een favoriete masseuse of een vast tijdstip, boek dan eerder."),
-                (f"Kan ik in {name} ook twee masseuses boeken?", "Ja, met een 4 hands massage of het pakket Duo Deluxe. Het tarief voor twee masseuses hoort u in de chat.")]
+                (f"Kan ik in {name} ook twee masseuses boeken?", "Ja, met een 4 hands massage of het pakket Duo Deluxe. Het tarief voor twee masseuses hoort u in de chat."),
+                (f"Hoe kan ik betalen in {name}?", PAY_NL)]
         special = {"travel": (f"Kan ik in {name} boeken rond mijn vlucht of werkdag?", "Ja. Geef uw tijden door in de chat, dan plannen wij de massage eromheen."),
                    "city": (f"Kunnen wij in {name} eerst samen uit eten?", "Ja, met het pakket Dinner Date: eerst samen dineren en daarna de massage in uw hotel of thuis."),
                    "home": (f"Komen jullie in {name} ook bij mensen thuis?", f"Ja. Uw masseuse komt in {name} zowel bij mensen thuis als in hotels. Een opgemaakt bed met een handdoek en een douche zijn genoeg.")}[kind]
@@ -165,12 +166,13 @@ def city_inner(slug, name, nl=False):
                 (f"Do you also come to a hotel in {name}?", f"Yes. Your masseuse comes to your hotel room, apartment or home in {name}."),
                 (f"Can I choose my own masseuse for {name}?", "Yes. Mention her name in the chat. If she is not available, we suggest another masseuse and you decide."),
                 (f"Do I need to book far ahead for {name}?", "Same day bookings are often possible. If you have a favourite masseuse or a fixed time in mind, book earlier."),
-                (f"Can I book two masseuses in {name}?", "Yes, with a 4 hands massage or the Duo Deluxe package. We tell you the rate for two masseuses in the chat.")]
+                (f"Can I book two masseuses in {name}?", "Yes, with a 4 hands massage or the Duo Deluxe package. We tell you the rate for two masseuses in the chat."),
+                (f"How can I pay in {name}?", PAY_EN)]
         special = {"travel": (f"Can I book in {name} around my flight or working day?", "Yes. Give us your times in the chat and we plan the massage around them."),
                    "city": (f"Can we have dinner together first in {name}?", "Yes, with the Dinner Date package: dinner together first, and then the massage at your hotel or home."),
                    "home": (f"Do you also visit private homes in {name}?", f"Yes. In {name} your masseuse visits private homes as well as hotels. A made bed with a towel and a shower are all you need.")}[kind]
         ftitle = _v([f"Questions about erotic massage in {name}", f"Frequently asked questions about {name}", f"Good to know for {name}"], i)
-    faq = [pool[0], special] + [pool[1 + (i + k * 2) % 6] for k in range(3)]
+    faq = [pool[0], special, pool[7]] + [pool[1 + (i + k * 2) % 6] for k in range(2)]
     seen, faq2 = set(), []
     for q in faq:
         if q[0] not in seen:
