@@ -13,6 +13,12 @@ RedirectMatch 404 ^/_tools
 # Old profiles without a current masseuse
 RewriteRule ^dames/cristina/?$ /our-masseuses/ [R=301,L]
 RewriteRule ^dames/yuki/?$ /our-masseuses/ [R=301,L]
+RewriteRule ^couple-massage/?$ /packages/couples-massage/ [R=301,L]
+# Any other profile address that no longer exists goes to the overview
+RewriteCond %{DOCUMENT_ROOT}/dames/$1 !-d
+RewriteRule ^dames/([^/]+)/?$ /our-masseuses/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/nl/dames/$1 !-d
+RewriteRule ^nl/dames/([^/]+)/?$ /nl/masseuses/ [R=301,L]
 
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
