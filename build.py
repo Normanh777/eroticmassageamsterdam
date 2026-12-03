@@ -1258,6 +1258,12 @@ def build():
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(LLMS)
     redirects = "".join(f"RewriteRule ^dames/{s}/?$ /our-masseuses/ [R=301,L]\n" for s in RETIRED)
+    redirects += ("RewriteRule ^couple-massage/?$ /packages/couples-massage/ [R=301,L]\n"
+                  "# Any other profile address that no longer exists goes to the overview\n"
+                  "RewriteCond %{DOCUMENT_ROOT}/dames/$1 !-d\n"
+                  "RewriteRule ^dames/([^/]+)/?$ /our-masseuses/ [R=301,L]\n"
+                  "RewriteCond %{DOCUMENT_ROOT}/nl/dames/$1 !-d\n"
+                  "RewriteRule ^nl/dames/([^/]+)/?$ /nl/masseuses/ [R=301,L]\n")
     ht = f"""# eroticmassageamsterdam.com
 Options -Indexes
 DirectoryIndex index.html
