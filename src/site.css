@@ -340,3 +340,5 @@ picture{display:contents}
 .tiles-3 .tile h3{font-size:1.35rem;color:#fff;margin:0 0 .5rem}
 .tiles-3 .tile p{color:var(--mut);margin:0;font-size:.95rem}
 .steps h3{font-size:1.25rem;margin:0 0 .5rem;color:#fff}
+.sec-stamp{padding:0 0 2rem}
+.stamp{color:var(--mut);font-size:.9rem;margin:0}

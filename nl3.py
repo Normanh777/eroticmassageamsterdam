@@ -72,7 +72,16 @@ def legal_pages():
                      ("/nl/privacy/", "Privacyverklaring | Erotic Massage Amsterdam", "Privacyverklaring van Erotic Massage Amsterdam: welke persoonsgegevens wij verwerken als u chat of boekt, waarom, en wat uw rechten zijn.", "Privacyverklaring", "Hoe wij met uw persoonsgegevens omgaan.", privacy, False),
                      ("/nl/voorwaarden/", "Algemene Voorwaarden | Erotic Massage Amsterdam", "Algemene voorwaarden van Erotic Massage Amsterdam: boekingen, tarieven, wijzigen en annuleren, en de regels voor een respectvolle afspraak.", "Algemene voorwaarden", "De afspraken die voor elke boeking gelden.", terms, False)]
         for path, t, d, h1, lead, blocks, with_cta in pages:
-            inner = doc(blocks) + (cta() if with_cta else "")
-            urls.append(sub(path, t, d, h1, lead, inner, []))
+            pub, mod = "2026-11-25", ("2026-11-25" if "about" in path or "over-ons" in path else "2026-11-30")
+            nice = lambda d: f"{int(d[8:])} {['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][int(d[5:7])-1] if lang == 'nl' else ['January','February','March','April','May','June','July','August','September','October','November','December'][int(d[5:7])-1]} {d[:4]}"
+            stamp = (f'<section class="sec sec-stamp"><div class="wrap narrow"><p class="stamp">{"Laatst bijgewerkt" if lang == "nl" else "Last updated"}: '
+                     f'<time datetime="{mod}">{nice(mod)}</time></p></div></section>')
+            inner = doc(blocks) + stamp + (cta() if with_cta else "")
+            art = {"@context": "https://schema.org", "@type": "Article", "@id": SITE + path + "#article", "headline": h1, "description": d, "inLanguage": lang,
+                   "datePublished": pub, "dateModified": mod, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
+                   "mainEntityOfPage": {"@id": SITE + path + "#webpage"}, "image": SITE + "/favicon-192.png"}
+            globals()["PAGE_DATE"] = mod
+            urls.append(sub(path, t, d, h1, lead, inner, [], [art]))
+            globals()["PAGE_DATE"] = None
     L = "en"
     return urls

@@ -258,6 +258,7 @@ def page(path, title, desc, body, schema, og_image=None):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:updated_time" content="{globals().get("PAGE_DATE") or TODAY}">
 <meta property="og:locale" content="en_GB">
 {og}
 <meta name="twitter:card" content="summary_large_image">
@@ -297,7 +298,13 @@ def card(m, eager=False):
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": BRAND,
-       "url": SITE + "/", "logo": SITE + "/logo.svg", "identifier": "D18.000305", "areaServed": [{"@type": "City", "name": "Amsterdam"}] + [{"@type": "City", "name": n} for _, n in CITIES]}
+       "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/favicon-192.png", "width": 192, "height": 192},
+       "image": SITE + "/favicon-192.png",
+       "description": "Licensed outcall erotic massage service in Amsterdam and surrounding cities. Masseuses visit clients at their hotel or home; bookings are made by chat.",
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": SITE + "/contact/", "availableLanguage": ["English", "Dutch"],
+                        "hoursAvailable": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"], "opens": "16:00", "closes": "05:00"},
+                                           {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "16:00", "closes": "06:00"}]},
+       "identifier": "D18.000305", "areaServed": [{"@type": "City", "name": "Amsterdam"}] + [{"@type": "City", "name": n} for _, n in CITIES]}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": BRAND,
            "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}
 
@@ -612,7 +619,7 @@ def sub(path, title, desc, h1, lead, inner, trail, schema=None, og_image=None):
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(items)]}
     wp = {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path + "#webpage", "url": SITE + path,
-          "name": title, "description": desc, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"}, "dateModified": TODAY}
+          "name": title, "description": desc, "inLanguage": L if "L" in globals() else "en", "isPartOf": {"@id": SITE + "/#website"}, "dateModified": globals().get("PAGE_DATE") or TODAY}
     body = f'<section class="phero"><div class="wrap">{nav}<h1>{E(h1)}</h1><p class="lead">{E(lead)}</p></div></section>\n{inner}'
     return page(path, title, desc, body, [ORG, WEBSITE, wp, bc] + (schema or []), og_image)
 
@@ -1176,7 +1183,7 @@ def info_pages():
 
     inner = ('<section class="sec"><div class="wrap narrow prose"><p>The fastest way to reach us is the chat. Choose live chat, WhatsApp or Telegram, and you are talking to us directly.</p>'
              '<p><a class="btn" href="/contact/" data-chat>Direct contact</a></p>'
-             '<h2>What can we help you with?</h2><ul class="ticks"><li>Booking a massage at your hotel or home</li><li>Advice on which massage or masseuse suits you</li>'
+             '<h2>What we can help you with</h2><ul class="ticks"><li>Booking a massage at your hotel or home</li><li>Advice on which massage or masseuse suits you</li>'
              '<li>Rates for your city</li><li>Changing or cancelling a booking</li></ul>'
              '<h2>What to put in your first message</h2><p>The more we know, the faster we can confirm. Tell us the city and the hotel or address, the day and time you have in mind, how long you would like to book, and the massage or masseuse you prefer. You do not need to give your full name to ask a question.</p>'
              '<h2>Discretion</h2><p>Your details are used to arrange your appointment and for nothing else.</p>'
@@ -1255,7 +1262,12 @@ def build():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User",
+               "Google-Extended", "Applebot", "Applebot-Extended", "Amazonbot", "CCBot", "Bytespider", "meta-externalagent", "Meta-ExternalFetcher", "DuckAssistBot",
+               "MistralAI-User", "cohere-ai", "YouBot", "Bingbot", "Googlebot"]
+    robots = ("# All crawlers are welcome, including AI search and AI training crawlers\nUser-agent: *\nAllow: /\n\n"
+              + "".join(f"User-agent: {x}\nAllow: /\n\n" for x in ai_bots) + f"Sitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(DIST, "robots.txt"), "w").write(robots)
     open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write(LLMS)
     redirects = "".join(f"RewriteRule ^dames/{s}/?$ /our-masseuses/ [R=301,L]\n" for s in RETIRED)
     redirects += ("RewriteRule ^couple-massage/?$ /packages/couples-massage/ [R=301,L]\n"
